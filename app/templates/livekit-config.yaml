@@ -1,0 +1,15 @@
+logging:
+  level: info
+
+keys:
+  "{{LIVEKIT_API_KEY}}": "{{LIVEKIT_API_SECRET}}"
+
+ingress:
+  domain: "rtc.{{SERVER_NAME}}"
+
+rtc:
+  tcp_port: 7881
+  udp_port: 50000
+
+turn:
+  enabled: true

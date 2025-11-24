@@ -1,0 +1,3 @@
+{
+  "m.server": "matrix.{{SERVER_NAME}}:443"
+}

@@ -1,0 +1,10 @@
+{
+  "homeserverUrl": "https://matrix.{{SERVER_NAME}}",
+  "livekit": {
+    "wsUrl": "wss://rtc.{{SERVER_NAME}}/livekit/sfu",
+    "apiKey": "{{LIVEKIT_API_KEY}}"
+  },
+  "branding": {
+    "appName": "Element Call"
+  }
+}

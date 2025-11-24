@@ -1,0 +1,55 @@
+server_name: "{{SERVER_NAME}}"
+public_baseurl: "https://matrix.{{SERVER_NAME}}/"
+
+listeners:
+  - port: 8008
+    type: http
+    tls: false
+    resources:
+      - names: [client, federation]
+
+report_stats: false
+max_upload_size: 50M
+
+log_config: /data/matrix.synapse.log.config
+
+federation_domain_whitelist: []
+
+media_store_path: /data/media_store
+
+registration_shared_secret: "auto-generated"
+
+trusted_key_servers:
+  - server_name: "matrix.org"
+
+app_service_config_files: []
+
+signing_key_path: /data/matrix_key.pem
+
+macaroon_secret_key_path: /data/macaroons.key
+
+form_secret: /data/web_client_form_secret
+
+database:
+  name: psycopg2
+  args:
+    user: synapse
+    password: "{{POSTGRES_PASSWORD}}"
+    database: synapse
+    host: synapse-db
+    port: 5432
+    cp_min: 5
+    cp_max: 10
+
+redis:
+  enabled: false
+
+worker_app: synapse.app.homeserver
+
+trusted_third_party_id_servers:
+  - matrix.org
+
+suppress_key_server_warning: true
+
+smtp:
+  enabled: false
